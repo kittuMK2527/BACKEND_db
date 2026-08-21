@@ -1,0 +1,17 @@
+{
+  "source": "soc-Pokec (SNAP)",
+  "source_url": "https://snap.stanford.edu/data/soc-Pokec.html",
+  "license": "Publicly available for research (SNAP)",
+  "original_profiles": 100000,
+  "original_relationships": 200000,
+  "benchmark_nodes": 100000,
+  "benchmark_relationships": 200000,
+  "max_nodes": 100000,
+  "max_relationships": 200000,
+  "sampling_method": "random_subset",
+  "random_seed": 42,
+  "output_files": {
+    "nodes": "data/benchmark/nodes.csv",
+    "relationships": "data/benchmark/relationships.csv"
+  }
+}

@@ -1,0 +1,90 @@
+# Graph Database Cloud Benchmark - Configuration
+# All settings are overridable via environment variables.
+
+benchmark:
+  seed: 42
+  warmup_iterations: 20
+  measured_iterations: 100
+  output_base: "results"
+
+dataset:
+  name: "soc-pokec"
+  source_url: "https://snap.stanford.edu/data/soc-Pokec.html"
+  max_nodes: 100000
+  max_relationships: 200000
+  sampling_method: "random_subset"
+  seed: 42
+
+platforms:
+  cognodb:
+    enabled: false
+    description: "CognoDB Cloud graph database"
+    resource_baseline:
+      vcpu: 0.5
+      ram_mb: 256
+      storage_gb: 1
+
+  neo4j:
+    enabled: false
+    description: "Neo4j AuraDB Free or self-hosted"
+    resource_baseline:
+      vcpu: "Not directly observable"
+      ram_mb: "Not directly observable"
+      storage_gb: "Not directly observable"
+
+  memgraph:
+    enabled: false
+    description: "Memgraph Cloud or self-hosted"
+    resource_baseline:
+      vcpu: "Not directly observable"
+      ram_mb: "Not directly observable"
+      storage_gb: "Not directly observable"
+
+  falkordb:
+    enabled: true
+    description: "FalkorDB Redis-compatible graph database"
+    resource_baseline:
+      vcpu: "Not directly observable"
+      ram_mb: "Not directly observable"
+      storage_gb: "Not directly observable"
+
+  tigergraph:
+    enabled: false
+    description: "TigerGraph self-hosted community edition"
+    resource_baseline:
+      vcpu: "Not directly observable"
+      ram_mb: "Not directly observable"
+      storage_gb: "Not directly observable"
+
+workloads:
+  ingestion:
+    description: "Bulk load nodes and relationships"
+    metrics:
+      - wall_clock_seconds
+      - nodes_per_second
+      - relationships_per_second
+
+  traversal:
+    description: "1-hop, 2-hop, 3-hop traversals from random start nodes"
+    start_node_count: 100
+    hops: [1, 2, 3]
+
+  lookup:
+    description: "Point lookup and indexed/filtered lookup"
+    point_lookup_count: 100
+    indexed_lookup_count: 100
+    indexed_property: "country"
+
+  aggregation:
+    description: "COUNT nodes grouped by property"
+    group_by_property: "country"
+
+  mixed:
+    description: "Concurrent read/write workload"
+    client_counts: [1, 10, 40]
+    read_ratio: 0.7
+    duration_seconds: 30
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

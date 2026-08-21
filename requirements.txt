@@ -1,0 +1,29 @@
+# Graph Database Cloud Benchmark - Dependencies
+# Pinned versions for reproducibility
+
+# Database drivers
+neo4j==6.2.0
+# redis==5.2.1
+# mgclient==2.1.1  # Memgraph - install via: pip install pymgclient or use HTTP API
+# pyTigerGraph==1.8.5
+# cognodb-sdk  # Uncomment when CognoDB SDK is available
+
+# Core
+pyyaml==6.0.2
+python-dotenv==1.0.1
+numpy==2.2.6
+pandas==2.3.1
+
+# Metrics & Reporting
+scipy==1.15.3
+tabulate==0.9.0
+matplotlib==3.10.3
+seaborn==0.13.2
+
+# Testing
+pytest==8.4.1
+pytest-cov==6.2.1
+
+# Utilities
+tqdm==4.67.1
+requests==2.32.3
